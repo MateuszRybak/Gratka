@@ -17,6 +17,9 @@ services:
     App\User\Entity\:
         resource: '../src/User/Entity'
 
+    App\User\Repository\:
+        resource: '../src/User/Repository'
+
     # Photo Module
     App\Photo\Controller\:
         resource: '../src/Photo/Controller'
