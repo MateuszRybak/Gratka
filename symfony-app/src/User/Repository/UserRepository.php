@@ -4,28 +4,29 @@ declare(strict_types=1);
 
 namespace App\User\Repository;
 
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Exception;
+use App\User\Entity\User;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\Persistence\ManagerRegistry;
 
-class UserRepository
+class UserRepository extends ServiceEntityRepository
 {
-    public function __construct(
-        private readonly Connection $connection
-    ) {
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, User::class);
     }
 
     /**
-     * @return array<string, mixed>|false
-     * @throws Exception
+     * @param string $username
+     * @return User|null
+     * @throws NonUniqueResultException
      */
-    public function findByUsername(string $username): array|false
+    public function findByUsername(string $username): User|null
     {
-        $sql = 'SELECT * FROM users WHERE username = :username';
-
-        $result = $this->connection->executeQuery($sql, [
-            'username' => $username,
-        ]);
-
-        return $result->fetchAssociative();
+        return $this->createQueryBuilder('u')
+            ->where('u.username = :username')
+            ->setParameter('username', $username)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }
