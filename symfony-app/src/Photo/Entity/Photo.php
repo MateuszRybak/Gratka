@@ -39,6 +39,8 @@ class Photo
     #[ORM\JoinColumn(nullable: false)]
     private User $user;
 
+    private ?bool $userHasLiked = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -119,5 +121,15 @@ class Photo
     {
         $this->likeCounter = $likeCounter;
         return $this;
+    }
+
+    public function getUserHasLiked(): ?bool
+    {
+        return $this->userHasLiked;
+    }
+
+    public function setUserHasLiked(?bool $userHasLiked): void
+    {
+        $this->userHasLiked = $userHasLiked;
     }
 }

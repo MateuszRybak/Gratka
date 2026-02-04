@@ -160,8 +160,8 @@
                     <div class="photo-image-container">
                         <img src="{{ photo.imageUrl }}" alt="{{ photo.description }}">
                         {% if currentUser %}
-                            <a href="{{ path('photo_like', {id: photo.id}) }}" class="like-button {{ userLikes[photo.id] ? 'liked' : '' }}">
-                                {{ userLikes[photo.id] ? '❤️' : '🤍' }}
+                            <a href="{{ path('photo_like', {id: photo.id}) }}" class="like-button {{ photo.userHasLiked ? 'liked' : '' }}">
+                                {{ photo.userHasLiked ? '❤️' : '🤍' }}
                                 <span>{{ photo.likeCounter }}</span>
                             </a>
                         {% else %}
