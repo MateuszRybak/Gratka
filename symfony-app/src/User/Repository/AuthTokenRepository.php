@@ -4,28 +4,32 @@ declare(strict_types=1);
 
 namespace App\User\Repository;
 
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Exception;
+use App\User\Entity\AuthToken;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\Persistence\ManagerRegistry;
 
-class AuthTokenRepository
+class AuthTokenRepository extends ServiceEntityRepository
 {
-    public function __construct(
-        private readonly Connection $connection
-    ) {
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, AuthToken::class);
     }
 
     /**
-     * @return array<string, mixed>|false
-     * @throws Exception
+     * @param string $token
+     * @param int $userId
+     * @return AuthToken|null
+     * @throws NonUniqueResultException
      */
-    public function findByToken(string $token): array|false
+    public function findByToken(string $token, int $userId): AuthToken|null
     {
-        $sql = 'SELECT * FROM auth_tokens WHERE token = :token';
-
-        $result = $this->connection->executeQuery($sql, [
-            'token' => $token,
-        ]);
-
-        return $result->fetchAssociative();
+        return $this->createQueryBuilder('au')
+            ->where('au.token = :token')
+            ->andWhere('au.user = :userId')
+            ->setParameter('token', $token)
+            ->setParameter('userId', $userId)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }

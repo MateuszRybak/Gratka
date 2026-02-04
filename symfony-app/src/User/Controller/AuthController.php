@@ -6,6 +6,8 @@ namespace App\User\Controller;
 
 use App\User\Repository\AuthTokenRepository;
 use App\User\Repository\UserRepository;
+use Doctrine\DBAL\Exception;
+use Doctrine\ORM\NonUniqueResultException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,6 +15,10 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class AuthController extends AbstractController
 {
+    /**
+     * @throws Exception
+     * @throws NonUniqueResultException
+     */
     #[Route('/auth/{username}/{token}', name: 'auth_login')]
     public function login(
         string $username,
@@ -21,20 +27,20 @@ class AuthController extends AbstractController
         UserRepository $userRepository,
         Request $request
     ): Response {
-        $tokenData = $authTokenRepository->findByToken($token);
+        $user = $userRepository->findByUsername($username);
+
+        if (!$user) {
+            return new Response('User not found', 404);
+        }
+
+        $tokenData = $authTokenRepository->findByToken($token, $user->getId());
 
         if (!$tokenData) {
             return new Response('Invalid token', 401);
         }
 
-        $userData = $userRepository->findByUsername($username);
-
-        if (!$userData) {
-            return new Response('User not found', 404);
-        }
-
         $session = $request->getSession();
-        $session->set('user_id', $userData['id']);
+        $session->set('user_id', $user->getId());
         $session->set('username', $username);
 
         $this->addFlash('success', 'Welcome back, ' . $username . '!');
@@ -45,9 +51,7 @@ class AuthController extends AbstractController
     #[Route('/logout', name: 'logout')]
     public function logout(Request $request): Response
     {
-        $session = $request->getSession();
-        $session->clear();
-
+        $request->getSession()->clear();
         $this->addFlash('info', 'You have been logged out successfully.');
 
         return $this->redirectToRoute('home');
