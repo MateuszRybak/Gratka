@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Entity;
+namespace App\Photo\Entity;
 
-use App\Repository\PhotoRepository;
+use App\Photo\Repository\PhotoRepository;
+use App\User\Entity\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PhotoRepository::class)]

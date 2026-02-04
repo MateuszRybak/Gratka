@@ -3,7 +3,50 @@ services:
         autowire: true
         autoconfigure: true
 
+    # Load all services from src/
     App\:
         resource: '../src/'
         exclude:
             - '../src/Kernel.php'
+
+    # User Module
+    App\User\Controller\:
+        resource: '../src/User/Controller'
+        tags: ['controller.service_arguments']
+
+    App\User\Entity\:
+        resource: '../src/User/Entity'
+
+    # Photo Module
+    App\Photo\Controller\:
+        resource: '../src/Photo/Controller'
+        tags: ['controller.service_arguments']
+
+    App\Photo\Entity\:
+        resource: '../src/Photo/Entity'
+
+    App\Photo\Repository\:
+        resource: '../src/Photo/Repository'
+
+    # Like Module
+    App\Like\Entity\:
+        resource: '../src/Like/Entity'
+
+    App\Like\Repository\:
+        resource: '../src/Like/Repository'
+
+    App\Like\Service\:
+        resource: '../src/Like/Service'
+
+    # Alias for LikeRepositoryInterface
+    App\Like\Repository\LikeRepositoryInterface:
+        alias: App\Like\Repository\LikeRepository
+
+    # Shared Module
+    App\Shared\Controller\:
+        resource: '../src/Shared/Controller'
+        tags: ['controller.service_arguments']
+
+    App\Shared\Command\:
+        resource: '../src/Shared/Command'
+        tags: ['console.command']

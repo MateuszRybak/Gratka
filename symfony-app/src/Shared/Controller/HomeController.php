@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Shared\Controller;
 
-use App\Entity\User;
-use App\Likes\LikeRepository;
-use App\Repository\PhotoRepository;
+use App\Like\Repository\LikeRepository;
+use App\Photo\Repository\PhotoRepository;
+use App\User\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,10 +17,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class HomeController extends AbstractController
 {
-    /**
-     * @Route("/", name="home")
-     * @return JsonResponse
-     */
+    #[Route('/', name: 'home')]
     public function index(Request $request, EntityManagerInterface $em, ManagerRegistry $managerRegistry): Response
     {
         $photoRepository = new PhotoRepository($managerRegistry);

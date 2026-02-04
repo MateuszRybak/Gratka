@@ -8,16 +8,24 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: true
         mappings:
-            App:
+            User:
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-                alias: App
-            Likes:
+                type: attribute
+                dir: '%kernel.project_dir%/src/User/Entity'
+                prefix: 'App\User\Entity'
+                alias: User
+            Photo:
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Likes'
-                prefix: 'App\Likes'
-                alias: Likes
+                type: attribute
+                dir: '%kernel.project_dir%/src/Photo/Entity'
+                prefix: 'App\Photo\Entity'
+                alias: Photo
+            Like:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Like/Entity'
+                prefix: 'App\Like\Entity'
+                alias: Like
 
 when@test:
     doctrine:

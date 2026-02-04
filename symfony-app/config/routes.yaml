@@ -1,6 +1,22 @@
 # Define your routes here
-controllers:
+
+# User module controllers
+user_controllers:
     resource:
-        path: ../src/Controller/
-        namespace: App\Controller
+        path: ../src/User/Controller/
+        namespace: App\User\Controller
+    type: attribute
+
+# Photo module controllers
+photo_controllers:
+    resource:
+        path: ../src/Photo/Controller/
+        namespace: App\Photo\Controller
+    type: attribute
+
+# Shared controllers
+shared_controllers:
+    resource:
+        path: ../src/Shared/Controller/
+        namespace: App\Shared\Controller
     type: attribute

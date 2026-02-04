@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Likes;
 
-use App\Entity\Photo;
-use App\Entity\User;
+namespace App\Like\Repository;
+
+use App\Like\Entity\Like;
+use App\Photo\Entity\Photo;
+use App\User\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

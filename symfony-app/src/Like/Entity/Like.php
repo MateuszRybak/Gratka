@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Likes;
+namespace App\Like\Entity;
 
-use App\Entity\Photo;
-use App\Entity\User;
+use App\Photo\Entity\Photo;
 use Doctrine\ORM\Mapping as ORM;
+use App\Like\Repository\LikeRepository;
+use App\User\Entity\User;
 
 #[ORM\Entity(repositoryClass: LikeRepository::class)]
 #[ORM\Table(name: 'likes')]

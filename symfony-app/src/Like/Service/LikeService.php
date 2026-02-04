@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Likes;
+namespace App\Like\Service;
 
-use App\Entity\Photo;
-use App\Entity\User;
+use App\Like\Repository\LikeRepositoryInterface;
+use App\Photo\Entity\Photo;
 
 class LikeService
 {

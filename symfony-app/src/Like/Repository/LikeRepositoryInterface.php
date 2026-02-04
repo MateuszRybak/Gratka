@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Likes;
+namespace App\Like\Repository;
 
-use App\Entity\Photo;
+use App\Like\Entity\Like;
+use App\Photo\Entity\Photo;
 
 interface LikeRepositoryInterface
 {
