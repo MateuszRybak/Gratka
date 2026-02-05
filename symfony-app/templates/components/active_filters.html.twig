@@ -1,0 +1,62 @@
+{% set hasActiveFilters = filters.location or filters.camera or filters.description or filters.taken_at or filters.username %}
+
+{% if hasActiveFilters %}
+    <div class="active-filters">
+        <strong style="color: #667eea; margin-right: 8px;">Active filters:</strong>
+        {% if filters.location %}
+            <span class="filter-tag">
+                📍 {{ filters.location }}
+                <a href="{{ path('home', {
+                    camera: filters.camera,
+                    description: filters.description,
+                    taken_at: filters.taken_at,
+                    username: filters.username
+                }) }}" class="filter-tag-remove" title="Remove location filter">✕</a>
+            </span>
+        {% endif %}
+        {% if filters.camera %}
+            <span class="filter-tag">
+                📷 {{ filters.camera }}
+                <a href="{{ path('home', {
+                    location: filters.location,
+                    description: filters.description,
+                    taken_at: filters.taken_at,
+                    username: filters.username
+                }) }}" class="filter-tag-remove" title="Remove camera filter">✕</a>
+            </span>
+        {% endif %}
+        {% if filters.description %}
+            <span class="filter-tag">
+                📝 {{ filters.description }}
+                <a href="{{ path('home', {
+                    location: filters.location,
+                    camera: filters.camera,
+                    taken_at: filters.taken_at,
+                    username: filters.username
+                }) }}" class="filter-tag-remove" title="Remove description filter">✕</a>
+            </span>
+        {% endif %}
+        {% if filters.taken_at %}
+            <span class="filter-tag">
+                📅 {{ filters.taken_at }}
+                <a href="{{ path('home', {
+                    location: filters.location,
+                    camera: filters.camera,
+                    description: filters.description,
+                    username: filters.username
+                }) }}" class="filter-tag-remove" title="Remove date filter">✕</a>
+            </span>
+        {% endif %}
+        {% if filters.username %}
+            <span class="filter-tag">
+                👤 @{{ filters.username }}
+                <a href="{{ path('home', {
+                    location: filters.location,
+                    camera: filters.camera,
+                    description: filters.description,
+                    taken_at: filters.taken_at
+                }) }}" class="filter-tag-remove" title="Remove username filter">✕</a>
+            </span>
+        {% endif %}
+    </div>
+{% endif %}

@@ -133,6 +133,21 @@
             font-weight: bold;
         }
 
+        .filter-tag-remove {
+            margin-left: 4px;
+            padding: 0 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+            font-size: 1em;
+            line-height: 1;
+        }
+
+        .filter-tag-remove:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(3, 380px);
@@ -343,27 +358,8 @@
                 <button type="submit" class="btn-filter btn-apply">✓ Apply Filters</button>
             </div>
         </form>
-        {% set hasActiveFilters = filters.location or filters.camera or filters.description or filters.taken_at or filters.username %}
-        {% if hasActiveFilters %}
-            <div class="active-filters">
-                <strong style="color: #667eea; margin-right: 8px;">Active filters:</strong>
-                {% if filters.location %}
-                    <span class="filter-tag">📍 {{ filters.location }}</span>
-                {% endif %}
-                {% if filters.camera %}
-                    <span class="filter-tag">📷 {{ filters.camera }}</span>
-                {% endif %}
-                {% if filters.description %}
-                    <span class="filter-tag">📝 {{ filters.description }}</span>
-                {% endif %}
-                {% if filters.taken_at %}
-                    <span class="filter-tag">📅 {{ filters.taken_at }}</span>
-                {% endif %}
-                {% if filters.username %}
-                    <span class="filter-tag">👤 {{ filters.username }}</span>
-                {% endif %}
-            </div>
-        {% endif %}
+
+        {% include 'components/active_filters.html.twig' with {'filters': filters} %}
     </div>
     {% if photos|length > 0 %}
         <div class="photo-grid">
