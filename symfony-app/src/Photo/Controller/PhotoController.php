@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Photo\Controller;
 
 use App\Like\Repository\LikeRepository;
+use App\Like\Repository\LikeRepositoryInterface;
 use App\Like\Service\LikeService;
 use App\Photo\Entity\Photo;
 use App\Photo\Repository\PhotoRepository;
+use App\Photo\Repository\PhotoRepositoryInterface;
 use App\User\Entity\User;
 use App\User\Repository\UserRepository;
+use App\User\Repository\UserRepositoryInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,10 +25,10 @@ class PhotoController extends AbstractController
     public function like(
         int $id,
         Request $request,
-        LikeRepository $likeRepository,
+        LikeRepositoryInterface $likeRepository,
         LikeService $likeService,
-        UserRepository $userRepository,
-        PhotoRepository $photoRepository,
+        UserRepositoryInterface $userRepository,
+        PhotoRepositoryInterface $photoRepository,
     ): Response {
         $session = $request->getSession();
         $userId = $session->get('user_id');

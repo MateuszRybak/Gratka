@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\User\Controller;
 
 use App\User\Repository\AuthTokenRepository;
-use App\User\Repository\UserRepository;
+use App\User\Repository\UserRepositoryInterface;
 use Doctrine\DBAL\Exception;
 use Doctrine\ORM\NonUniqueResultException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +24,7 @@ class AuthController extends AbstractController
         string $username,
         string $token,
         AuthTokenRepository $authTokenRepository,
-        UserRepository $userRepository,
+        UserRepositoryInterface $userRepository,
         Request $request
     ): Response {
         $user = $userRepository->findByUsername($username);
