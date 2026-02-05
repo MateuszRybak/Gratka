@@ -145,6 +145,133 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
+
+        .settings-section {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .settings-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .settings-header h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .settings-header p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .settings-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .settings-card h4 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group .help-text {
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .token-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .token-status.active {
+            background: #e8f5e9;
+            color: #4CAF50;
+        }
+
+        .token-status.inactive {
+            background: #ffebee;
+            color: #f44336;
+        }
     </style>
 {% endblock %}
 
@@ -203,10 +330,69 @@
                 <div class="stat-label">Photos</div>
             </div>
         </div>
-        
+
+        <div class="settings-section">
+            <div class="settings-header">
+                <h3>⚙️ Settings</h3>
+                <p>Manage your Phoenix API integration</p>
+            </div>
+
+            <div class="settings-card">
+                <h4>
+                    🔗 Phoenix API Integration
+                    {% if user.phoenixApiToken %}
+                        <span class="token-status active">✓ Active</span>
+                    {% else %}
+                        <span class="token-status inactive">✗ Not configured</span>
+                    {% endif %}
+                </h4>
+
+                <form method="POST" action="{{ path('profile_update_token') }}">
+                    <div class="form-group">
+                        <label for="phoenix_api_token">Phoenix API Token</label>
+                        <input
+                            type="text"
+                            id="phoenix_api_token"
+                            name="phoenix_api_token"
+                            value="{{ user.phoenixApiToken|default('') }}"
+                            placeholder="Enter your Phoenix API token"
+                        >
+                        <div class="help-text">
+                            Enter your access token to enable photo import from Phoenix API
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">💾 Save Token</button>
+                </form>
+            </div>
+
+            <div class="settings-card">
+                <h4>📥 Import Photos</h4>
+                <p style="color: #666; margin-bottom: 15px; font-size: 0.9em;">
+                    Import your photos from Phoenix API to Insta Shot
+                </p>
+
+                <form method="POST" action="{{ path('profile_import_photos') }}">
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                        {% if not user.phoenixApiToken %}disabled{% endif %}
+                    >
+                        📥 Import Photos from Phoenix API
+                    </button>
+
+                    {% if not user.phoenixApiToken %}
+                        <div class="help-text">
+                            Please configure your Phoenix API token first
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
         <div style="text-align: center;">
             <a href="{{ path('home') }}" class="back-button">← Back to Gallery</a>
         </div>
     </div>
+
 {% endblock %}
 

@@ -20,6 +20,14 @@ services:
     App\User\Repository\:
         resource: '../src/User/Repository'
 
+    App\User\Service\:
+        resource: '../src/User/Service'
+
+    # Phoenix API Service Configuration
+    App\User\Service\PhoenixApiService:
+        arguments:
+            $phoenixBaseUrl: '%env(PHOENIX_BASE_URL)%'
+
     # Photo Module
     App\Photo\Controller\:
         resource: '../src/Photo/Controller'
