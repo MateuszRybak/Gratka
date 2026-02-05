@@ -50,8 +50,17 @@ class PhotoRepository extends ServiceEntityRepository implements PhotoRepository
         $this->applyDescriptionFilter($qb, $description);
         $this->applyTakenAtFilter($qb, $takenAt);
         $this->applyUsernameFilter($qb, $username);
+        $this->applyUserLikeFilter($qb, $userId);
 
-        return $qb->getQuery()->getResult();
+        $results = $qb->getQuery()->getResult();
+
+        // Map userHasLiked to Photo objects
+        return array_map(function ($row) {
+            /** @var Photo $photo */
+            $photo = $row[0];
+            $photo->setUserHasLiked((bool) $row['userHasLiked']);
+            return $photo;
+        }, $results);
     }
 
     private function applyLocationFilter(QueryBuilder $qb, ?string $location): void
@@ -108,6 +117,17 @@ class PhotoRepository extends ServiceEntityRepository implements PhotoRepository
                 )
             )
             ->setParameter('username', '%' . $username . '%', Types::STRING);
+        }
+    }
+
+    private function applyUserLikeFilter(QueryBuilder $qb, ?int $userId): void
+    {
+        if ($userId !== null) {
+            $qb->leftJoin('App\Like\Entity\Like', 'l', 'WITH', 'l.photo = p AND l.user = :userId')
+               ->addSelect('CASE WHEN l.id IS NOT NULL THEN 1 ELSE 0 END as userHasLiked')
+               ->setParameter('userId', $userId);
+        } else {
+            $qb->addSelect('0 as userHasLiked');
         }
     }
 }
