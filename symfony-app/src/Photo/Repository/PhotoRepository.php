@@ -8,7 +8,7 @@ use App\Photo\Entity\Photo;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-class PhotoRepository extends ServiceEntityRepository
+class PhotoRepository extends ServiceEntityRepository implements PhotoRepositoryInterface
 {
     public function __construct(ManagerRegistry $registry)
     {

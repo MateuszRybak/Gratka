@@ -41,9 +41,18 @@ services:
     App\Like\Service\:
         resource: '../src/Like/Service'
 
-    # Alias for LikeRepositoryInterface
+    # Aliases for Repository Interfaces
     App\Like\Repository\LikeRepositoryInterface:
         alias: App\Like\Repository\LikeRepository
+
+    App\User\Repository\UserRepositoryInterface:
+        alias: App\User\Repository\UserRepository
+
+    App\User\Repository\AuthTokenRepositoryInterface:
+        alias: App\User\Repository\AuthTokenRepository
+
+    App\Photo\Repository\PhotoRepositoryInterface:
+        alias: App\Photo\Repository\PhotoRepository
 
     # Shared Module
     App\Shared\Controller\:

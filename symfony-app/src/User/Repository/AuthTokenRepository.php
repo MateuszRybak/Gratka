@@ -9,7 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
-class AuthTokenRepository extends ServiceEntityRepository
+class AuthTokenRepository extends ServiceEntityRepository implements AuthTokenRepositoryInterface
 {
     public function __construct(ManagerRegistry $registry)
     {
