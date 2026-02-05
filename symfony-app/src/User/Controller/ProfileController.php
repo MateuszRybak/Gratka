@@ -102,9 +102,26 @@ class ProfileController extends AbstractController
             $photos = $phoenixApiService->getPhotos($token);
 
             $importedCount = 0;
+            $skippedCount = 0;
+            $photoRepository = $em->getRepository(Photo::class);
+
             foreach ($photos as $photoData) {
+                $imageUrl = $photoData['photo_url'];
+
+                // Check if photo already exists for this user
+                $existingPhoto = $photoRepository->findOneBy([
+                    'imageUrl' => $imageUrl,
+                    'user' => $user
+                ]);
+
+                if ($existingPhoto) {
+                    $skippedCount++;
+                    continue;
+                }
+
+                // Import new photo
                 $photo = new Photo();
-                $photo->setImageUrl($photoData['photo_url']);
+                $photo->setImageUrl($imageUrl);
                 $photo->setDescription($photoData['description'] ?? null);
                 $photo->setLocation($photoData['location'] ?? null);
                 $photo->setCamera($photoData['camera'] ?? null);
@@ -116,7 +133,17 @@ class ProfileController extends AbstractController
 
             $em->flush();
 
-            $this->addFlash('success', sprintf('Successfully imported %d photo(s) from Phoenix API!', $importedCount));
+            if ($importedCount > 0 && $skippedCount > 0) {
+                $this->addFlash('success', sprintf(
+                    'Successfully imported %d photo(s) from Phoenix API! (%d already existed and were skipped)',
+                    $importedCount,
+                    $skippedCount
+                ));
+            } elseif ($importedCount > 0) {
+                $this->addFlash('success', sprintf('Successfully imported %d photo(s) from Phoenix API!', $importedCount));
+            } else {
+                $this->addFlash('info', 'All photos from Phoenix API have already been imported.');
+            }
         } catch (\Exception $e) {
             $this->addFlash('error', 'Failed to import photos: ' . $e->getMessage());
         }
