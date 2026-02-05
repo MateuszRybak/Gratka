@@ -21,6 +21,9 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class PhotoController extends AbstractController
 {
+    /**
+     * @throws \Exception
+     */
     #[Route('/photo/{id}/like', name: 'photo_like')]
     public function like(
         int $id,
@@ -43,17 +46,15 @@ class PhotoController extends AbstractController
         /** @var Photo|null $photo */
         $photo = $photoRepository->find($id);
 
-        $likeRepository->setUser($user);
-
         if (!$photo) {
             throw $this->createNotFoundException('Photo not found');
         }
 
-        if ($likeRepository->hasUserLikedPhoto($photo)) {
-            $likeRepository->unlikePhoto($photo);
+        if ($likeRepository->hasUserLikedPhoto($photo, $user)) {
+            $likeRepository->unlikePhoto($photo, $user);
             $this->addFlash('info', 'Photo unliked!');
         } else {
-            $likeService->execute($photo);
+            $likeService->execute($photo, $user);
             $this->addFlash('success', 'Photo liked!');
         }
 
