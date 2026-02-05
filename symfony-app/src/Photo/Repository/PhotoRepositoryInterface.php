@@ -16,5 +16,12 @@ interface PhotoRepositoryInterface
     /**
      * @return array<int, Photo>
      */
-    public function findAllWithUsersAndUserLike(?int $userId = null): array;
+    public function findAllWithUsersAndUserLike(
+        ?int $userId = null,
+        ?string $location = null,
+        ?string $camera = null,
+        ?string $description = null,
+        ?string $takenAt = null,
+        ?string $username = null
+    ): array;
 }

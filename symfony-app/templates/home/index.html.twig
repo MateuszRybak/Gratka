@@ -2,6 +2,137 @@
 
 {% block styles %}
     <style>
+        .filters-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-header h2 {
+            color: #333;
+            font-size: 1.3em;
+            margin: 0;
+        }
+
+        .filters-toggle {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .filters-toggle:hover {
+            background: #764ba2;
+        }
+
+        .filters-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 0.85em;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .filter-group input {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.9em;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filter-buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-filter {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .btn-apply {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-apply:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-clear {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+
+        .active-filters {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-tag a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(3, 380px);
@@ -153,6 +284,87 @@
 {% endblock %}
 
 {% block body %}
+    <div class="filters-container">
+        <div class="filters-header">
+            <h2>🔍 Filter Photos</h2>
+        </div>
+        <form method="GET" action="{{ path('home') }}" class="filters-form">
+            <div class="filter-group">
+                <label for="location">📍 Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="e.g., Paris, Tokyo"
+                    value="{{ filters.location|default('') }}"
+                >
+            </div>
+            <div class="filter-group">
+                <label for="camera">📷 Camera</label>
+                <input
+                    type="text"
+                    id="camera"
+                    name="camera"
+                    placeholder="e.g., Canon EOS"
+                    value="{{ filters.camera|default('') }}"
+                >
+            </div>
+            <div class="filter-group">
+                <label for="description">📝 Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    placeholder="Search in description"
+                    value="{{ filters.description|default('') }}"
+                >
+            </div>
+            <div class="filter-group">
+                <label for="taken_at">📅 Taken Date</label>
+                <input
+                    type="date"
+                    id="taken_at"
+                    name="taken_at"
+                    value="{{ filters.taken_at|default('') }}"
+                >
+            </div>
+            <div class="filter-group">
+                <label for="username">👤 Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="e.g., John Doe"
+                    value="{{ filters.username|default('') }}"
+                >
+            </div>
+            <div class="filter-buttons">
+                <a href="{{ path('home') }}" class="btn-filter btn-clear">✖ Clear Filters</a>
+                <button type="submit" class="btn-filter btn-apply">✓ Apply Filters</button>
+            </div>
+        </form>
+        {% set hasActiveFilters = filters.location or filters.camera or filters.description or filters.taken_at or filters.username %}
+        {% if hasActiveFilters %}
+            <div class="active-filters">
+                <strong style="color: #667eea; margin-right: 8px;">Active filters:</strong>
+                {% if filters.location %}
+                    <span class="filter-tag">📍 {{ filters.location }}</span>
+                {% endif %}
+                {% if filters.camera %}
+                    <span class="filter-tag">📷 {{ filters.camera }}</span>
+                {% endif %}
+                {% if filters.description %}
+                    <span class="filter-tag">📝 {{ filters.description }}</span>
+                {% endif %}
+                {% if filters.taken_at %}
+                    <span class="filter-tag">📅 {{ filters.taken_at }}</span>
+                {% endif %}
+                {% if filters.username %}
+                    <span class="filter-tag">👤 {{ filters.username }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
     {% if photos|length > 0 %}
         <div class="photo-grid">
             {% for photo in photos %}
@@ -175,7 +387,6 @@
                         <div class="photo-description">
                             {{ photo.description|default('No description provided') }}
                         </div>
-                        
                         <div class="photo-meta">
                             {% if photo.location %}
                                 <div class="photo-meta-item">
@@ -183,15 +394,19 @@
                                     <strong>Location:</strong> {{ photo.location }}
                                 </div>
                             {% endif %}
-                            
                             {% if photo.camera %}
                                 <div class="photo-meta-item">
                                     <span>📷</span>
                                     <strong>Camera:</strong> {{ photo.camera }}
                                 </div>
                             {% endif %}
+                            {% if photo.takenAt %}
+                                <div class="photo-meta-item">
+                                    <span>🕒</span>
+                                    <strong>Taken at:</strong> {{ photo.takenAt|date("d/m/Y", false) }}
+                                </div>
+                            {% endif %}
                         </div>
-                        
                         <div class="author">
                             <div class="author-avatar">
                                 {{ photo.user.username|slice(0, 1)|upper }}
